@@ -54,7 +54,7 @@
 </main>
 <script>
 (function () {
-  var USER = "siennanicol", REPO = "portfolio", FOLDER = "activities";
+  var USER = "nicolsienna", REPO = "My-Portfolio", FOLDER = "activities";
   var API = "https://api.github.com/repos/" + USER + "/" + REPO + "/contents/" + FOLDER;
   var IMG = ["jpg", "jpeg", "png", "gif", "webp"], MAX_MB = 25;
   var $ = function (id) { return document.getElementById(id); };
@@ -150,7 +150,11 @@
 
   function load() {
     fetch(API + "?t=" + Date.now(), { headers: hdrs() })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (r) {
+        if (r.status === 404) return [];
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      })
       .then(render)
       .catch(function () { status.textContent = "Could not load the activities right now. Please refresh the page."; });
   }
